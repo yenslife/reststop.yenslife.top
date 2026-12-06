@@ -13,7 +13,7 @@ draft: false
 在這邊主要會分享一些不正經的東西，像是對生活的所見所聞所感、一些無聊的想法之類的。
 
 
-如果你有話想要對我說，可以用這個 E-mail 聯絡我：[77geo5rge6@gmail.com](mailto:77geo5rge6@gmail.com)。不過記得先介紹一下你是誰、為什麼要聯絡我，這樣我才不會把這封信當成騷擾信喔！
+如果你有話想要對我說，可以用這個 E-mail 聯絡我：[yenslife.pan@gmail.com](mailto:yenslife.pan@gmail.com)。不過記得先介紹一下你是誰、為什麼要聯絡我，這樣我才不會把這封信當成騷擾信喔！
 
 如果你對這個網站有興趣，歡迎追蹤 [RSS](https://reststop.yenslife.top/index.xml)。如果您對我或我的技術文章感興趣，也歡迎造訪其他網站：
 - [個人網站](https://yenslife.top)
