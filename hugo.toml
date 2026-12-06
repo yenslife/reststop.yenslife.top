@@ -1,5 +1,5 @@
 baseURL = 'https://reststop.yenslife.top/'
-languageCode = 'zh-TW'
+locale = 'zh-TW'
 title = '狸開地球前的休息站'
 theme = 'story'
 hasCJKLanguage = true
