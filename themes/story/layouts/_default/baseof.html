@@ -65,7 +65,26 @@
     <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">
     {{ end }}
 
-    <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
+    {{/* 本機預覽一律保留完整字集，避免草稿新字缺字。 */}}
+    {{- $font := resources.Get "fonts/Iansui.ttf" -}}
+    {{- $type := "ttf" -}}
+    {{- if not hugo.IsServer -}}
+        {{- with resources.Get "fonts/Iansui.woff2" -}}
+            {{- $font = . -}}
+            {{- $type = "woff2" -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $font = $font | fingerprint }}
+    <link rel="preload" href="{{ $font.RelPermalink }}" as="font" type="font/{{ $type }}" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'Iansui';
+            src: url('{{ $font.RelPermalink }}');
+            font-display: swap;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ (resources.Get "css/style.css" | fingerprint).RelPermalink }}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Open+Sans:wght@400;700&display=swap">
     {{ hugo.Generator }}
 </head>
@@ -75,6 +94,6 @@
         {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
-    <script src="{{ "js/main.js" | absURL }}" defer></script>
+    <script src="{{ (resources.Get "js/main.js" | fingerprint).RelPermalink }}" defer></script>
 </body>
 </html>

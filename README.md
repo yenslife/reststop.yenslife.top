@@ -105,7 +105,17 @@ music:
 
 ## 發佈與排查問題
 
-推送到 `main` 後，[GitHub Actions](.github/workflows/hugo.yml) 會自動建置並部署到 GitHub Pages。若想先檢查正式版，請停止預覽伺服器，再執行 `hugo --minify`。建置結果在 `public/`，請直接修改原始文章或主題檔案。
+推送到 `main` 後，[GitHub Actions](.github/workflows/hugo.yml) 會自動建置並部署到 GitHub Pages。日常寫作照常執行 `hugo server -D` 即可，預覽會使用完整的芫荽字型，草稿裡的新字也能直接顯示。
+
+若要在本機重現正式建置，請先停止預覽伺服器，再從專案根目錄執行下列指令。需要 Hugo 和 uv，第一次執行時 uv 會自動安裝腳本所需的套件。
+
+```bash
+uv run scripts/build.py
+```
+
+[建置腳本](scripts/build.py) 先從正式頁面收集用字，再把 [芫荽](themes/story/static/fonts/OFL.txt) 製成 WOFF2 子集，最後重新建置到 `public/`。若要輸出到其他目錄，可加上 `--destination`。單獨執行 `hugo --minify` 會沿用完整字型。
+
+主題的 CSS、JavaScript 和字型原檔都在 [assets/](assets/)。Hugo 會在輸出檔名加上內容指紋，檔案變更時網址也會更新。請直接修改原始檔，無須提交 `public/` 或產生的字型子集。
 
 | 遇到的情況 | 先檢查 |
 | --- | --- |
