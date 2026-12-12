@@ -17,6 +17,9 @@
                 {{ end }}
             </div>
         </header>
+        {{ if eq .Section "posts" }}
+            {{ with .Params.music }}{{ partial "music.html" . }}{{ end }}
+        {{ end }}
         <div class="post-content">
             {{ .Content }}
         </div>

@@ -6,6 +6,12 @@ title = '靈感 NTR'
 categories = []
 description = ''
 image = ''
+
+[music]
+url = 'https://youtu.be/2fQ5es-qLaY?si=b_fxvi0sUvdevfAR'
+title = '爛泥'
+artist = '草東沒有派對'
+note = '今天寫的文章客串了一句歌詞，所以放上來了'
 +++
 
 剛睡飽，最近在嘗試兩段式睡眠，腦袋空空的但不至於像一灘漿糊一樣，因為快要過午夜了，所以我坐在書桌前發呆，思考要寫什麼題目好。

@@ -6,4 +6,10 @@ title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 categories = []
 description = ''
 image = ''
+
+[music]
+url = ''
+title = ''
+artist = ''
+note = ''
 +++

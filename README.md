@@ -1,146 +1,115 @@
-# 狸開火星的休息站（Hugo）
+# 狸開地球前的休息站
 
-## 開發與預覽
+> 地球是不完美的，但在離開之前，先休息一下吧。
+
+[閱讀文章](https://reststop.yenslife.top/) · [瀏覽主題](https://reststop.yenslife.top/categories/) · [訂閱 RSS](https://reststop.yenslife.top/index.xml)
+
+本站使用 Hugo 和自訂的 [story 主題](themes/story/)，由 GitHub Actions 部署到 GitHub Pages。
+
+## 寫一篇新文章
+
+在專案根目錄執行下列指令，將 `rainy-afternoon` 換成你想用的文章網址名稱。建議使用與部署環境相同的 **Hugo Extended 0.164.0**，可用 `hugo version` 確認版本。
 
 ```bash
+hugo new content posts/rainy-afternoon/index.md
 hugo server -D
 ```
 
-- `-D` 代表也會顯示 `draft: true` 的文章。
+1. 開啟 `content/posts/rainy-afternoon/index.md`，填寫標題，在第二個 `+++` 下方開始寫正文。
+2. 到 [本機預覽](http://localhost:1313/posts/rainy-afternoon/) 看結果。`-D` 會一併顯示草稿。
+3. 準備發表時，將 `draft` 改為 `false`，確認 `date` 已到發表時間。
 
-## 文章 Front Matter 寫法（重點：`categories` = 主題）
+每篇文章使用一個資料夾，方便把圖片和文章放在一起。新文章的預設欄位來自 [archetypes/default.md](archetypes/default.md)。
 
-本網站用 Hugo 的 `categories` 當作「主題」來分類文章；網站導覽的「主題」會連到：
+## 文章設定與摘要
 
-- `/categories/`（主題總覽）
-
-### 最小範本（YAML）
-
-```yaml
----
-title: "文章標題"
-date: 2025-12-14T10:00:00+08:00
-draft: false
-categories: ["溫馨友情"]
----
-```
-
-### 建議範本（YAML）
-
-```yaml
----
-title: "森林深處的微光"
-date: 2025-12-13T10:00:00+08:00
-draft: false
-author: "海狸大師"
-description: "一個關於迷失與尋找，以及森林中微小希望的故事。"
-categories: ["奇幻冒險", "療癒"]
-image: "images/cover.jpg"
----
-```
-
-- `title`
-  - 文章標題
-- `date`
-  - 發佈時間（建議含時區 `+08:00`）
-- `draft`
-  - `true`：草稿
-  - `false`：正式文章
-- `categories`
-  - 文章主題（建議 1-2 個，最多 3 個，避免主題失焦）
-- `description`
-  - 會用在 SEO 的 `meta description`、分享預覽（Open Graph / Twitter）
-- `author`
-  - 會顯示在文章頁（目前主題會讀 `.Params.Author`）
-- `image`
-  - 文章分享預覽圖（Open Graph / Twitter 會優先用它）
-  - 建議寫法：用「網站根目錄路徑」或「完整網址」
-    - 範例（建議）：`/images/cover.jpg`
-    - 範例（也可）：`https://example.com/images/cover.jpg`
-  - 圖片檔案放哪裡
-    - 放在 `static/images/cover.jpg`，產出後會對應到 `/images/cover.jpg`
-  - 也可以放在「文章資料夾」底下（Page Bundle，推薦好管理）
-    - 文章路徑長這樣：`content/posts/my-story/index.md`
-    - 圖片跟文章放同一層：`content/posts/my-story/cover.jpg`
-    - front matter 這樣寫：`image: "cover.jpg"`
-    - 這種寫法會把 `cover.jpg` 當作該頁的 Page Resource，Open Graph / Twitter 會自動抓到正確網址
-  - 注意：如果文章是單檔（例如 `content/posts/starry-promise.md`），它不是 page bundle，通常就不會有 `.Resources`；
-    這種情況建議用 `/images/...`（放在 `static/`）或把文章改成資料夾形式（`content/posts/starry-promise/index.md`）再把圖片放進去。
-
-## 摘要（Summary）控制方式
-
-首頁/列表頁會顯示 `.Summary`。
-
-如果你想手動控制摘要切點，可以在文章內容中加入：
+新文章開頭的兩行 `+++` 之間是 TOML 格式的文章設定（Front Matter）。以下是一篇含配樂與手動摘要的完整範例。
 
 ```markdown
++++
+date = '2025-12-14T15:30:00+08:00'
+author = '海狸大師'
+draft = true
+title = '下雨的午後'
+categories = ['心情']
+description = '一場午後雨，讓我想起以前在實驗室聽歌的日子。'
+image = ''
+
+[music]
+url = 'https://youtu.be/2fQ5es-qLaY'
+title = '爛泥'
+artist = '草東沒有派對'
+note = '寫到雨聲的時候，剛好播到這首歌。'
++++
+
+雨開始下的時候，整間實驗室只剩下我。
+
 <!--more-->
+
+我把耳機拿下來，才發現雨聲比音樂還大。
 ```
 
-`<!--more-->` 之前的內容會當作摘要。
+- **首頁與列表摘要**會顯示 `<!--more-->` 之前的內容。省略這行時，Hugo 會自動擷取摘要。
+- **分享文字**優先使用 `description`，留空時會取用文章摘要。
+- **文章主題**填在 `categories`，例如 `['心情', '生活']`。沒有合適的主題就保留 `[]`。
 
-## SEO / 分享預覽設定
+## 加入 YouTube 配樂
 
-目前主題已在 `<head>` 自動輸出：
+新文章已預留 `[music]`，只填 `url` 就能使用。**請把 `[music]` 放在所有文章欄位之後**，以免把文章標題填成歌名。沒有配樂時，保留空白即可。
 
-- `meta description`
-- `canonical`
-- Open Graph（`og:*`）
-- Twitter Card（`twitter:*`）
-- RSS link
+| 欄位 | 用途 |
+| --- | --- |
+| `url` | 支援 `www.youtube.com/watch?v=…`、`youtu.be/…` 和 `music.youtube.com/watch?v=…`，請貼上含 `https://` 的完整網址 |
+| `title` | 歌名，留空時顯示「在 YouTube 聆聽」 |
+| `artist` | 歌名下方的演出者 |
+| `note` | 顯示在歌曲資訊下方的感想 |
 
-### 圖片與 Open Graph / Twitter 預覽圖規則
+配樂只出現在單篇文章。視窗寬度至少 1280px、高度至少 500px 時，點右側的黑膠唱片可展開橫式卡片。再點一次唱片即可收起並停止播放。其他尺寸會直接在標題與內文之間顯示卡片。
 
-分享預覽圖（例如貼到 LINE/FB/Discord 看到的那張大圖）會依序取用：
+按下播放才會載入 YouTube。播放器只取用影片 ID，會略過播放清單和起始時間。若影片禁止嵌入，可點「前往 YouTube」。
 
-1. 文章 front matter 的 `image`
-2. `hugo.toml` 的 `[params].ogImage`
-3. 都沒設定就不輸出 `og:image` / `twitter:image`
+<details>
+<summary>舊文章使用 YAML 時，如何加入配樂？</summary>
 
-`image` 支援三種寫法：
-
-- 完整網址：`https://.../cover.jpg`
-- 站台根目錄路徑：`/images/cover.jpg`（搭配 `static/images/cover.jpg`）
-- Page Bundle 相對路徑：`cover.jpg`（圖片放在 `content/posts/xxx/cover.jpg` 且該文章為 `index.md`）
-
-建議準備一張「全站預設」+ 重要文章再各自指定。
-
-尺寸建議：
-
-- Open Graph 常見建議：`1200 x 630`
-- 檔案格式：`jpg` / `png` 都可
-
-### 全站預設分享圖（可選）
-
-你可以在 `hugo.toml` 設定預設分享圖，沒有填 `image` 的文章就會用它：
-
-```toml
-[params]
-  description = "..."
-  ogImage = "/images/beaver-master-story.png"
-```
-
-文章指定（覆蓋全站預設）：
+若文章開頭是 `---`，請在結尾的 `---` 之前加入下列設定。`music` 與文章的 `title` 同層，底下四個欄位各縮排兩個空格。
 
 ```yaml
----
-title: "星空下的約定"
-date: 2025-11-20T19:30:00+08:00
-draft: false
-categories: ["溫馨友情"]
-description: "兩個朋友在星空下許下一個永恆的約定。"
-image: "/images/starry-promise.jpg"
----
+music:
+  url: "https://youtu.be/2fQ5es-qLaY"
+  title: "爛泥"
+  artist: "草東沒有派對"
+  note: "寫到雨聲的時候，剛好播到這首歌。"
 ```
 
-## 常見主題（建議）
+</details>
 
-主題（`categories`）建議先控制在 6-12 個，例：
+## 插入圖片與設定分享圖
 
-- 溫馨友情
-- 親子
-- 睡前故事
-- 奇幻冒險
-- 成長
-- 療癒
-- 生活心情
+**文章插圖**放在正文。假設 `rain.jpg` 和 `index.md` 在同一個資料夾，另起一段寫下：
+
+```markdown
+![雨水沿著實驗室的窗戶滑落](rain.jpg)
+```
+
+方括號裡的文字會同時作為圖片替代文字和圖說。本站會直接發佈原圖，上傳前可先縮小檔案並檢查是否含有不想公開的定位資訊。
+
+**分享預覽圖**由文章的 `image` 欄位指定，不會自動插入正文。若想沿用上面的照片，在 `[music]` 之前填入 `image = 'rain.jpg'` 即可。
+
+| 圖片位置 | `image` 的值 |
+| --- | --- |
+| 與文章的 `index.md` 放在一起 | `'rain.jpg'` |
+| 全站共用的 `static/images/rain.jpg` | `'/images/rain.jpg'` |
+| 外部網站 | `'https://example.com/rain.jpg'` |
+
+單檔文章（例如 `content/posts/my-story.md`）可使用共用圖片或完整網址。留空時，Open Graph 和 Twitter Card 會使用 [hugo.toml](hugo.toml) 中的 `[params].ogImage`，目前是 [全站預設分享圖](static/images/beaver-master-story-banner.png)。
+
+## 發佈與排查問題
+
+推送到 `main` 後，[GitHub Actions](.github/workflows/hugo.yml) 會自動建置並部署到 GitHub Pages。若想先檢查正式版，請停止預覽伺服器，再執行 `hugo --minify`。建置結果在 `public/`，請直接修改原始文章或主題檔案。
+
+| 遇到的情況 | 先檢查 |
+| --- | --- |
+| 本機看得到，正式站找不到文章 | 確認 `draft = false`、發表時間與時區，以及部署是否成功 |
+| 本機與正式站的摘要換行不同 | 用 `hugo version` 比對部署流程中的 `HUGO_VERSION` |
+| 找不到唱片 | 開啟單篇文章，確認 `[music]` 下的 `url` 是支援的影片網址。窄螢幕請看標題下方 |
+| 更新後仍看到舊版面 | 強制重新整理，macOS 按 `⌘ + Shift + R`，Windows 或 Linux 按 `Ctrl + Shift + R` |

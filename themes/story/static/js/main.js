@@ -27,3 +27,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+const music = document.querySelector('.post-music');
+if (music) {
+    const toggle = music.querySelector('.music-toggle');
+    const play = music.querySelector('.music-play');
+    const template = music.querySelector('template');
+    toggle.hidden = false;
+    play.hidden = false;
+
+    function setExpanded(expanded) {
+        toggle.setAttribute('aria-expanded', String(expanded));
+        if (!expanded) {
+            music.querySelector('iframe')?.remove();
+            play.hidden = false;
+            toggle.focus({ preventScroll: true });
+        }
+    }
+
+    toggle.addEventListener('click', () => {
+        setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    music.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getClientRects().length) {
+            setExpanded(false);
+        }
+    });
+
+    play.addEventListener('click', () => {
+        // 從窄螢幕切回桌機時，保持正在播放的影片可見。
+        setExpanded(true);
+        const player = template.content.querySelector('iframe').cloneNode(true);
+        template.before(player);
+        play.hidden = true;
+        player.focus({ preventScroll: true });
+    });
+}
