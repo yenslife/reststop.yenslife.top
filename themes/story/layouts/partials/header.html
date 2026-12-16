@@ -15,7 +15,7 @@
                 {{ $about := "about/" | relURL }}
                 <a href="{{ $about }}"{{ if eq .RelPermalink $about }} aria-current="page"{{ end }}>關於我</a>
                 <a href="{{ "/index.xml" | relURL }}" class="rss-link" aria-label="RSS 訂閱">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <circle cx="5" cy="19" r="2" fill="currentColor" stroke="none"/>
                         <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
                     </svg>
@@ -29,8 +29,13 @@
                 <span id="search-hint" role="tooltip">搜尋文章 <kbd>Ctrl</kbd> <kbd>K</kbd></span>
             </button>
             <button id="theme-toggle" class="theme-toggle" aria-label="切換日間/夜間模式">
-                <span class="icon-sun">☀️</span>
-                <span class="icon-moon">🌙</span>
+                <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+                </svg>
+                <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                </svg>
             </button>
         </nav>
     </div>

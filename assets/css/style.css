@@ -86,12 +86,26 @@ h3 { font-size: 1.5em; }
     align-items: center;
 }
 
-.menu-toggle {
-    display: none;
+.site-nav {
+    display: flex;
+    align-items: center;
 }
 
-#nav-links {
-    display: inline;
+@media (min-width: 769px) {
+    .site-nav .menu-toggle:not([hidden]) {
+        display: none;
+    }
+
+    #nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .site-nav .rss-link {
+        width: 44px;
+        height: 44px;
+        margin-left: 10px;
+    }
 }
 
 .site-nav a {
@@ -132,20 +146,19 @@ h3 { font-size: 1.5em; }
     color: var(--link-hover-color);
 }
 
-.rss-link .icon-rss {
-    width: 24px;
-    height: 24px;
-    /* stroke: currentColor; */
-    display: block;
+.site-nav button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
 }
 
 /* 日夜模式切換按鈕 */
 .theme-toggle {
     background: none;
     border: none;
-    font-size: 1.5em;
     cursor: pointer;
-    padding: 5px;
     color: var(--text-color); /* 按鈕顏色隨主題變化 */
     transition: color 0.3s ease;
 }
@@ -161,11 +174,9 @@ h3 { font-size: 1.5em; }
 }
 
 /* 根據主題顯示對應圖標 */
-html[data-theme='light'] .theme-toggle .icon-sun {
-    display: inline;
-}
+html[data-theme='light'] .theme-toggle .icon-sun,
 html[data-theme='dark'] .theme-toggle .icon-moon {
-    display: inline;
+    display: block;
 }
 
 /* 頁腳樣式 */
@@ -667,8 +678,7 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
 #open-search {
     position: relative;
-    margin-left: 12px;
-    vertical-align: middle;
+    padding: 0;
 }
 
 #search-hint {
@@ -827,21 +837,7 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
     }
 
     .site-nav {
-        display: flex;
-        align-items: center;
         flex-shrink: 0;
-    }
-
-    .site-nav button:not([hidden]) {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-    }
-
-    .theme-toggle {
-        font-size: 1.25rem;
     }
 
     .menu-toggle {
@@ -894,10 +890,6 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
     .header-container:has(.menu-toggle[hidden]) {
         flex-direction: column;
-    }
-
-    #open-search {
-        margin-left: 0;
     }
 
     main.container:has(> .post-single) {
