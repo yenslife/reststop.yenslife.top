@@ -3,6 +3,7 @@
         <a class="site-title" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
         <nav class="site-nav">
             <a href="{{ "/categories/" | relURL }}">主題</a>
+            <a href="{{ "archive/" | relURL }}"{{ if eq .Section "archive" }} aria-current="page"{{ end }}>日曆</a>
             <a href="{{ "/about" | relURL }}">關於我</a>
             <button id="open-search" type="button" aria-label="搜尋文章" aria-haspopup="dialog"
                     aria-controls="post-search" aria-describedby="search-hint" hidden>

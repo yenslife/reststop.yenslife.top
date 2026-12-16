@@ -833,11 +833,212 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
     color: inherit;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 720px) {
     .site-header .header-container {
         flex-direction: column;
     }
     #open-search {
         margin-left: 0;
+    }
+}
+
+/* 文章日曆 */
+.site-nav a[aria-current="page"] {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.archive-heading, .archive-list header, .month-picker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.archive-heading {
+    margin: 32px 0 22px;
+    align-items: baseline;
+}
+
+.archive-heading h1, .archive-list h2 {
+    margin: 0;
+}
+
+.archive-heading h1 {
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+
+.archive-heading span, .calendar small, .archive-list time {
+    font-size: 0.89em;
+    color: var(--link-color);
+}
+
+.archive:has(.calendar:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(305px, 46%) 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.archive button {
+    color: var(--link-color);
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.calendar {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: clamp(10px, 2vw, 18px);
+    text-align: center;
+}
+
+.month-picker .calendar-title {
+    color: var(--heading-color);
+    padding: 4px 10px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 1.15em;
+}
+
+.calendar-title::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-4px) rotate(45deg);
+    margin-left: 10px;
+}
+
+.month-picker button:not(.calendar-title) {
+    width: 40px;
+    font: 1.7rem/40px system-ui, sans-serif;
+    border-radius: 50%;
+}
+
+.calendar button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.weekdays, .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.weekdays {
+    margin: 14px 0 8px;
+    color: var(--heading-color);
+    font-size: 0.88em;
+}
+
+.calendar-days > * {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    font-variant-numeric: tabular-nums;
+    border-radius: 9px;
+}
+
+.calendar-days span {
+    opacity: 0.64;
+}
+
+.calendar-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 48px);
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.calendar-options button {
+    border-radius: 9px;
+}
+
+.calendar .calendar-back {
+    border-top: 1px solid var(--border-color);
+    width: 100%;
+    padding-top: 12px;
+    font-size: 0.9em;
+}
+
+.calendar-back:hover {
+    text-decoration: underline;
+}
+
+.calendar-options button:enabled, .calendar-days button, .month-picker button:enabled:hover {
+    background: var(--header-bg);
+    font-weight: bold;
+}
+
+.calendar-options button:enabled:hover, .calendar-options button[aria-current],
+.calendar-days button:hover, .calendar-days button[aria-pressed="true"] {
+    background: var(--link-color);
+    color: var(--card-bg);
+}
+
+.calendar small {
+    display: block;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.archive-list header {
+    min-height: 44px;
+}
+
+.archive-list h2 {
+    font-size: 1.15em;
+}
+
+.archive-list button {
+    padding: 4px 8px;
+    font-size: 0.95em;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.archive-list ul {
+    list-style: none;
+    margin: 8px 0 24px;
+    padding: 0;
+}
+
+.archive-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.archive-list time {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-list a:hover {
+    color: var(--link-color);
+}
+
+@media (max-width: 720px) {
+    .archive:has(.calendar:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .archive-heading {
+        margin: 12px 0 16px;
     }
 }

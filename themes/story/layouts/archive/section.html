@@ -1,0 +1,53 @@
+{{ define "main" }}
+    {{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+    {{ $months := $posts.GroupByDate "2006-01" }}
+    <header class="archive-heading">
+        <h1>{{ .Title }}</h1>
+        <span>共 {{ len $posts }} 篇文章</span>
+    </header>
+    {{ if $posts }}
+    <div class="archive">
+        <section class="calendar" aria-label="依日期選文章" hidden>
+            <div class="month-picker">
+                <button type="button" aria-label="上個有文章的月份">‹</button>
+                <button type="button" class="calendar-title" aria-live="polite"></button>
+                <button type="button" aria-label="下個有文章的月份">›</button>
+            </div>
+            <div class="calendar-dates">
+                <div class="weekdays" aria-hidden="true">
+                {{ range slice "日" "一" "二" "三" "四" "五" "六" }}<span>{{ . }}</span>{{ end }}
+                </div>
+                <div class="calendar-days"></div>
+                <small>點選有底色的日期，查看當天文章</small>
+            </div>
+            <div class="calendar-picker" hidden>
+                <div class="calendar-options"></div>
+                <button type="button" class="calendar-back">返回日曆</button>
+            </div>
+        </section>
+        <div class="archive-list">
+            {{ range $months }}
+            <section data-month="{{ .Key }}">
+                <header>
+                    <h2 aria-live="polite">{{ (index .Pages 0).Date.Format "2006年1月" }} · {{ len .Pages }} 篇</h2>
+                    <button type="button" hidden>整月</button>
+                </header>
+                <ul>
+                {{ range .Pages }}
+                    <li>
+                        <a href="{{ .RelPermalink }}">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time>
+                            <span>{{ .Title }}</span>
+                        </a>
+                    </li>
+                {{ end }}
+                </ul>
+            </section>
+            {{ end }}
+        </div>
+    </div>
+    <script src="{{ (resources.Get "js/archive.js" | fingerprint).RelPermalink }}" defer></script>
+    {{ else }}
+    <p>還沒有發表文章。</p>
+    {{ end }}
+{{ end }}
