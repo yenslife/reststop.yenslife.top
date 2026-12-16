@@ -4,6 +4,13 @@
         <nav class="site-nav">
             <a href="{{ "/categories/" | relURL }}">主題</a>
             <a href="{{ "/about" | relURL }}">關於我</a>
+            <button id="open-search" type="button" aria-label="搜尋文章" aria-haspopup="dialog"
+                    aria-controls="post-search" aria-describedby="search-hint" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+                </svg>
+                <span id="search-hint" role="tooltip">搜尋文章 <kbd>Ctrl</kbd> <kbd>K</kbd></span>
+            </button>
         
             <a href="{{ "/index.xml" | relURL }}" class="rss-link" aria-label="RSS 訂閱">
             <svg

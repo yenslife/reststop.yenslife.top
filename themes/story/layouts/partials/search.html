@@ -1,0 +1,25 @@
+{{- $posts := slice -}}
+{{- range (where .RegularPages "Section" "posts").ByDate.Reverse -}}
+    {{- $song := "" -}}
+    {{- with .Params.music -}}
+        {{- if .url -}}
+            {{- $song = strings.TrimSpace (printf "%s %s" (.title | default "") (.artist | default "")) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $posts = $posts | append (dict
+        "title" .Title "url" .RelPermalink "date" (.Date.Format "2006.01.02")
+        "topic" (delimit (.Params.categories | default slice) " · ")
+        "song" $song "body" (.Plain | htmlUnescape | replaceRE "\\s+" " ")) -}}
+{{- end -}}
+{{- $index := resources.FromString "search.json" ($posts | jsonify) | fingerprint -}}
+<dialog id="post-search" aria-labelledby="search-label" data-index="{{ $index.RelPermalink }}">
+    <form method="dialog">
+        <label id="search-label" for="search-query">搜尋文章</label>
+        <button aria-label="關閉搜尋">×</button>
+    </form>
+    <input id="search-query" type="search" autofocus autocomplete="off" maxlength="150" placeholder="輸入標題、內文、主題或配樂">
+    <p role="status" data-empty="找不到符合的文章，試試其他關鍵字。" data-loading="正在載入文章……" data-count="找到 # 篇文章">最近文章</p>
+    <button type="button" id="retry-search" hidden>載入失敗，重新試試</button>
+    <ul></ul>
+</dialog>
+<script src="{{ (resources.Get "js/search.js" | fingerprint).RelPermalink }}" defer></script>

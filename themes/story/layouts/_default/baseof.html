@@ -90,6 +90,7 @@
 </head>
 <body>
     {{ partial "header.html" . }}
+    {{ partialCached "search.html" .Site }}
     <main class="container">
         {{ block "main" . }}{{ end }}
     </main>
