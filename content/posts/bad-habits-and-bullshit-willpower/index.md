@@ -3,7 +3,7 @@ date = '2026-12-16T02:14:56+08:00'
 author = "海狸大師"
 draft = false
 title = '錯誤的習慣和沒屁用的意志力'
-categories = []
+categories = ["心情"]
 description = ''
 image = ''
 

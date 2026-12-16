@@ -3,7 +3,7 @@ date = '2026-12-11T23:38:46+08:00'
 author = "海狸大師"
 draft = false
 title = '已被註冊'
-categories = []
+categories = ["心情"]
 description = ''
 image = ''
 +++

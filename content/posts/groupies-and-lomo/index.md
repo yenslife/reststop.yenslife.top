@@ -3,7 +3,7 @@ date = '2026-12-17T02:27:32+08:00'
 author = "海狸大師"
 draft = false
 title = '陳綺貞的《吉他手》和 Lomo 感'
-categories = ["音樂","心情"]
+categories = ["音樂"]
 description = ''
 image = ''
 

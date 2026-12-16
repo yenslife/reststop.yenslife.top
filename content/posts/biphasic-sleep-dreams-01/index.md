@@ -3,7 +3,7 @@ date = '2026-12-14T23:04:16+08:00'
 author = "海狸大師"
 draft = false
 title = '兩階段睡眠的夢紀錄之一'
-categories = []
+categories = ["夢"]
 description = ''
 image = ''
 
