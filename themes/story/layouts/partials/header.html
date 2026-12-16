@@ -11,6 +11,7 @@
             <div id="nav-links">
                 <a href="{{ "categories/" | relURL }}"{{ if eq .Section "categories" }} aria-current="{{ if eq .Kind "term" }}location{{ else }}page{{ end }}"{{ end }}>主題</a>
                 <a href="{{ "archive/" | relURL }}"{{ if eq .Section "archive" }} aria-current="page"{{ end }}>日曆</a>
+                <a href="{{ "music/" | relURL }}"{{ if eq .Section "music" }} aria-current="page"{{ end }}>歌單</a>
                 {{ $about := "about/" | relURL }}
                 <a href="{{ $about }}"{{ if eq .RelPermalink $about }} aria-current="page"{{ end }}>關於我</a>
                 <a href="{{ "/index.xml" | relURL }}" class="rss-link" aria-label="RSS 訂閱">

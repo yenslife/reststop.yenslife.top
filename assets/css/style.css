@@ -528,7 +528,7 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
     vertical-align: middle;
 }
 
-.post-music iframe {
+.post-music iframe, .playlist-track iframe {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -1167,5 +1167,105 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
     .archive-heading {
         margin: 12px 0 16px;
+    }
+}
+
+/* 文章閱讀 */
+.post-body {
+    min-width: 0;
+}
+
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--link-color);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.post-neighbors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 2.5em;
+    padding-top: 1em;
+}
+
+.post-neighbors a {
+    padding-block: 6px;
+    color: var(--heading-color);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.post-neighbors span {
+    display: block;
+    color: var(--link-color);
+    font-size: 0.85em;
+    margin-bottom: 6px;
+}
+
+.post-neighbors [rel="next"] {
+    grid-column: 2;
+    text-align: right;
+}
+
+/* 休息站歌單 */
+.playlist-track {
+    margin-top: 20px;
+    padding: 18px clamp(16px, 4vw, 28px);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.playlist-track .music-track {
+    margin: 0 0 12px;
+}
+
+.playlist-track > a, .song-story time {
+    font-size: 0.85em;
+}
+
+.song-story {
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.song-story p {
+    margin: 0 0 6px;
+}
+
+.song-story time {
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--text-color);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+    .site-header.reading-away:not(:has(:focus-visible)) {
+        transform: translateY(-100%);
+    }
+
+    .post-neighbors {
+        gap: 16px;
+        font-size: 0.95em;
+    }
+
+    .playlist-track .music-track {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .site-header {
+        transition: transform 180ms ease, background-color 0.3s, border-color 0.3s;
     }
 }

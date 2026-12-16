@@ -20,8 +20,22 @@
         {{ if eq .Section "posts" }}
             {{ with .Params.music }}{{ partial "music.html" . }}{{ end }}
         {{ end }}
-        <div class="post-content">
-            {{ .Content }}
+        <div class="post-body">
+            <div class="post-content">{{ .Content }}</div>
+            {{ if eq .Section "posts" }}
+                <div class="reading-progress" aria-hidden="true"></div>
+                {{ if or .PrevInSection .NextInSection }}
+                <nav class="post-neighbors" aria-label="依發文時間閱讀">
+                    {{ with .PrevInSection }}
+                        <a rel="prev" href="{{ .RelPermalink }}"><span>← 上一篇</span>{{ .Title }}</a>
+                    {{ end }}
+                    {{ with .NextInSection }}
+                        <a rel="next" href="{{ .RelPermalink }}"><span>下一篇 →</span>{{ .Title }}</a>
+                    {{ end }}
+                </nav>
+                {{ end }}
+                <script src="{{ (resources.Get "js/reading.js" | fingerprint).RelPermalink }}" defer></script>
+            {{ end }}
         </div>
     </article>
 {{ end }}

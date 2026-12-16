@@ -1,0 +1,6 @@
+{{- $pattern := `^https://(?:youtu\.be/|(?:(?:www|music|m)\.)?youtube\.com/watch\?(?:[^&#]*&)*v=)([a-zA-Z0-9_-]{11})(?:[?&#].*)?$` -}}
+{{- $id := "" -}}
+{{- with strings.FindRESubmatch $pattern (. | default "") 1 -}}
+    {{- $id = index . 0 1 -}}
+{{- end -}}
+{{- return $id -}}

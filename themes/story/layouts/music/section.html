@@ -1,0 +1,39 @@
+{{ define "main" }}
+    {{ $entries := slice }}
+    {{ $ids := slice }}
+    {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+        {{ $post := . }}
+        {{ with .Params.music }}
+            {{ with partial "youtube-id.html" .url }}
+                {{ $ids = $ids | append . }}
+                {{ $entries = $entries | append (dict "id" . "post" $post) }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+    {{ $ids = uniq $ids }}
+    <header class="archive-heading">
+        <h1>{{ .Title }}</h1>
+        <span>共 {{ len $ids }} 首歌</span>
+    </header>
+    <p>{{ .Description }}</p>
+    {{ range $id := $ids }}
+        {{ $matches := where $entries "id" $id }}
+        {{ $music := (index $matches 0).post.Params.music }}
+        <article class="playlist-track" aria-label="{{ $music.title | default "文章配樂" }}">
+            {{ partial "music-track.html" (dict "id" $id "music" $music) }}
+            {{ range $matches }}
+                {{ with .post }}
+                <div class="song-story">
+                    {{ with .Params.music.note }}<p>{{ . }}</p>{{ end }}
+                    <a href="{{ .RelPermalink }}">
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+                        {{ .Title }} →
+                    </a>
+                </div>
+                {{ end }}
+            {{ end }}
+        </article>
+    {{ else }}
+        <p>還沒有收錄配樂。</p>
+    {{ end }}
+{{ end }}

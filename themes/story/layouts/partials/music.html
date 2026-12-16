@@ -1,32 +1,11 @@
-{{- $pattern := `^https://(?:youtu\.be/|(?:(?:www|music|m)\.)?youtube\.com/watch\?(?:[^&#]*&)*v=)([a-zA-Z0-9_-]{11})(?:[?&#].*)?$` -}}
 {{- $music := . -}}
-{{- with strings.FindRESubmatch $pattern (.url | default "") 1 }}
-    {{- $id := index . 0 1 -}}
-    {{- $title := $music.title | default "在 YouTube 聆聽" -}}
+{{- with partial "youtube-id.html" .url }}
     <aside class="post-music" aria-label="文章配樂">
         <button type="button" class="music-toggle music-record" hidden
             aria-controls="music-panel" aria-expanded="false"
-            aria-label="文章配樂：{{ $title }}" title="文章配樂：{{ $title }}"></button>
+            aria-label="文章配樂：{{ $music.title | default "在 YouTube 聆聽" }}" title="文章配樂"></button>
         <div id="music-panel">
-            <div class="music-track">
-                <span class="music-record" aria-hidden="true"></span>
-                <div>
-                    <strong>{{ $title }}</strong>
-                    {{ with $music.artist }}<div>{{ . }}</div>{{ end }}
-                </div>
-                <button type="button" class="music-play" aria-label="播放配樂：{{ $title }}" hidden>
-                    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill="currentColor" d="M5 2L18 10L5 18Z"/>
-                    </svg>
-                </button>
-            </div>
-            {{ with $music.note }}<p>{{ . }}</p>{{ end }}
-            <template>
-                <iframe title="YouTube：{{ $title }}"
-                    src="https://www.youtube-nocookie.com/embed/{{ $id }}?autoplay=1&amp;playsinline=1"
-                    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            </template>
-            <a href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener">前往 YouTube ↗</a>
+            {{ partial "music-track.html" (dict "id" . "music" $music "note" $music.note) }}
         </div>
     </aside>
 {{- end }}
