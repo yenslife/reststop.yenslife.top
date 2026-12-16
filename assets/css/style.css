@@ -969,13 +969,13 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
     }
 }
 
-/* 文章日曆 */
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
     color: var(--link-color);
     text-decoration: underline;
     text-underline-offset: 6px;
 }
 
+/* 文章日曆 */
 .archive-heading, .archive-list header, .month-picker {
     display: flex;
     justify-content: space-between;
