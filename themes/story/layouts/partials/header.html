@@ -1,10 +1,24 @@
 <header class="site-header">
     <div class="container header-container">
         <a class="site-title" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
-        <nav class="site-nav">
-            <a href="{{ "/categories/" | relURL }}">主題</a>
-            <a href="{{ "archive/" | relURL }}"{{ if eq .Section "archive" }} aria-current="page"{{ end }}>日曆</a>
-            <a href="{{ "/about" | relURL }}">關於我</a>
+        <nav class="site-nav" aria-label="網站導覽">
+            <button type="button" class="menu-toggle" aria-label="網站選單" aria-expanded="false" aria-controls="nav-links" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 5h18M3 12h18M3 19h18"/>
+                    <path d="M5 5l14 14M5 19L19 5"/>
+                </svg>
+            </button>
+            <div id="nav-links">
+                <a href="{{ "/categories/" | relURL }}">主題</a>
+                <a href="{{ "archive/" | relURL }}"{{ if eq .Section "archive" }} aria-current="page"{{ end }}>日曆</a>
+                <a href="{{ "/about" | relURL }}">關於我</a>
+                <a href="{{ "/index.xml" | relURL }}" class="rss-link" aria-label="RSS 訂閱">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="5" cy="19" r="2" fill="currentColor" stroke="none"/>
+                        <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+                    </svg>
+                </a>
+            </div>
             <button id="open-search" type="button" aria-label="搜尋文章" aria-haspopup="dialog"
                     aria-controls="post-search" aria-describedby="search-hint" hidden>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -12,30 +26,6 @@
                 </svg>
                 <span id="search-hint" role="tooltip">搜尋文章 <kbd>Ctrl</kbd> <kbd>K</kbd></span>
             </button>
-        
-            <a href="{{ "/index.xml" | relURL }}" class="rss-link" aria-label="RSS 訂閱">
-            <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            role="img"
-            aria-label="RSS"
-            >
-            <!-- dot -->
-            <circle cx="5" cy="19" r="2" fill="currentColor" stroke="none" />
-
-            <!-- arcs -->
-            <path d="M4 11a9 9 0 0 1 9 9" />
-            <path d="M4 4a16 16 0 0 1 16 16" />
-            </svg>
-            </a>
-
             <button id="theme-toggle" class="theme-toggle" aria-label="切換日間/夜間模式">
                 <span class="icon-sun">☀️</span>
                 <span class="icon-moon">🌙</span>

@@ -28,6 +28,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+const menu = document.querySelector('.menu-toggle');
+const links = document.querySelector('#nav-links');
+menu.hidden = false;
+
+menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+
+function closeMenuOutside(event) {
+    if (!menu.contains(event.target) && !links.contains(event.target)) {
+        menu.setAttribute('aria-expanded', 'false');
+    }
+}
+
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        menu.setAttribute('aria-expanded', 'false');
+        menu.focus();
+    }
+});
+
 const music = document.querySelector('.post-music');
 if (music) {
     const toggle = music.querySelector('.music-toggle');
